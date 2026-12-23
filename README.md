@@ -4,9 +4,13 @@ An implementation guide for upgrading an existing personal memory application. I
 
 ## Start with one file
 
+[Desktop settings and full prompts](DEVIN-PROMPTS.md) · [Download prompts as plain text](https://raw.githubusercontent.com/EthanH2333/personal-memory-devin-spec/main/DEVIN-PROMPTS.md)
+
+The combined specification includes all three prompts at the top. Use the build prompt first, the resume prompt after interruptions, and the review prompt in a fresh session.
+
 1. Download [Personal-Memory-Spec.md](Personal-Memory-Spec.md) using the **Raw** download button, or open the [plain Markdown](https://raw.githubusercontent.com/EthanH2333/personal-memory-devin-spec/main/Personal-Memory-Spec.md).
 2. Open the target application in Devin Desktop on a development branch. Attach the file as context. Keep its Git remote separate from this public repository.
-3. Paste the prompt below. Keep the [acceptance checklist](CHECKLIST.md) in the private workspace to record results.
+3. Paste the full build prompt from the specification or use this short version. Keep the [acceptance checklist](CHECKLIST.md) in the private workspace to record results.
 
 ```text
 Open the authorized existing application checkout and confirm the target development branch. Read Personal-Memory-Spec.md in full. Treat this documentation repository as read-only. Implement sections 01–08 in the application, following its local instructions. Start with baseline tests, then work through the six delivery slices. Use synthetic fixtures and preserve existing data. Save private checkpoints with evidence and the next test. Continue through all feasible work. No live mail, production queries, external writes, publication or merges during implementation. Report tests, skips, remaining setup and rollback steps.
