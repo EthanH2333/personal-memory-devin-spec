@@ -39,3 +39,7 @@ The numbered chapters reproduce the single file in order. Use either edition.
 Use synthetic fixtures in this repository. Keep actual profiles, logs, memory records, application source, credentials, screenshots, mail and test reports in their authorized environment. Do not add this repository as a remote of the application.
 
 The [MIT license](LICENSE) is included in this repository.
+
+## Continuing after an interruption
+
+Use the [checkpoint and resume prompt](docs/00-START-HERE.md) before restarting a long implementation. The [release guide](docs/08-Verification.md) includes a separate read-only review prompt. Record results only in the private workspace.

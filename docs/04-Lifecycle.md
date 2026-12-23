@@ -30,3 +30,35 @@ Access ticket, code hosting, documentation, mailbox or data systems only on rele
 Allow ordinary, well-supported updates with reversible supersession. Never let an agent-created edge silently override protected knowledge. Use existing human approvals for important decisions. Keep active rules regardless of age. Lower ranking for stale advisory facts and label uncertainty. Default current answers omit expired or superseded advice. Historical views keep provenance. Do not delete memories on age or low use.
 
 Provide a manual Run Memory Maintenance handoff for exact duplicates, near-duplicates, contradictions, missing links, expired references, global candidates, repeat workflows, skill opportunities and possibly resolved issues. Show counts, before/after evidence, reversible changes and the unresolved review queue. Keep evidence for negative outcomes. Distinguish an end-work request from a guaranteed close hook. Recover from interruption using the latest verified checkpoint.
+
+## Concrete resume and pre-attempt contract
+
+Implement the equivalent of the following structured result through the existing service. Preserve legacy response fields. The example shows a synthetic abbreviated response.
+
+```json
+{
+  "project_id": "project_atlas",
+  "profile": {"loaded": true, "missing_fields": ["director"]},
+  "brief": {"goal": "Preserve identifiers", "sources": ["mem_101"]},
+  "method": {"step": "Read keys as text", "sources": ["mem_102"]},
+  "progress": {"next": "Test round-trip export", "sources": ["mem_103"]},
+  "decisions_failures": [{
+    "id": "mem_104", "action": "cast_key_to_number",
+    "reason": "0012 became 12", "component": "import",
+    "alternative": "Keep the source key as text"
+  }],
+  "omitted": {"count": 0, "next_cursor": null}
+}
+```
+
+For “Could we normalize this key as an integer?” retrieve mem_104 even when the search stub returns an empty list. Use an explicit action alias in the fixture. Fetch full evidence by ID. With no matching alias or evidence, report uncertainty and offer candidates. Never promise universal paraphrase recognition.
+
+| Check result | Agent behavior |
+| --- | --- |
+| Explicit active prohibition | Stop that action, cite the binding rule and continue an allowed alternative |
+| Known failure, unchanged conditions | Cite the prior outcome and use the recorded alternative |
+| Prior failure with materially changed conditions | Describe the change and run an authorized isolated test before reuse |
+| Plausible match only | Inspect evidence, ask only if the ambiguity affects the decision |
+| No known match | Continue within authorization and record the observed result |
+
+Return a typed error for missing profile, ambiguous project, incomplete evidence or protected write. Include a recovery action. Distinguish no prior failures from unavailable history. Keep request text, personal fields and tool payloads out of diagnostics.

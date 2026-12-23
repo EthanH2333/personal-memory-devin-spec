@@ -17,3 +17,7 @@ Select and compose compatible skills automatically when clearly applicable. Expl
 ## Recurrence
 
 Provide editable templates for a weekly update, monthly campaign and monthly audit with explicit recurrence anchor, timezone and optional business-day calendar. On opening Today or manual refresh, materialize due cycles once per template and period. Show missed cycles for review. No unattended execution assumption. Preserve each run's checklist, dependencies, owner, validation evidence and outcome. Reset checks every cycle. Missing data or approvals block downstream steps. Allow rerun of a failed check after conditions change. Propose changes to future templates without rewriting completed cycles.
+
+## Routing fixture
+
+Create two synthetic skills named “Compare report” and “Compare and publish report”. For “check the latest draft against last week”, select the read-only comparison. Record the matching output, rejected alternative and reason. If the input is missing, ask for it. If only the publishing skill is installed, do not run it as a substitute. After three similar completed cycles, show a reuse proposal with the three run IDs and an editable checklist. Declining it changes no installed skill.

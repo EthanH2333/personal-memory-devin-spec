@@ -106,3 +106,11 @@ Synthesize reviewed logs for the selected week, exclude duplicates and show date
 ```
 
 Support monthly summaries, performance reviews, promotion evidence and sanitized achievement drafts. Link each claim to source records with date, contribution, outcome and verification level. Separate ownership, technical depth, measurable impact, risk reduction, automation, collaboration, leadership and feedback. Use owner-provided criteria for gap analysis. Never invent savings, ratings, promotion likelihood or approval. Allow editing and copying without automatic submission.
+
+## Worked daily scenario
+
+A manual review sees a read email requesting a comparison, a group announcement about a dependency and a thread with two requests where only the first has a later reply. Expect two distinct reply candidates and one FYI. Repeating the review must create zero new candidates. A new reply covering just one remaining request updates that request only. Simulate a partial folder error and verify that the failed cursor stays unchanged.
+
+For a 240-minute focus budget, use four confirmed independent items in priority order with estimates of 90, 60, 60 and 75 minutes. The first three fit. Show 210 minutes planned, 30 minutes remaining and a proposed next slot for the fourth. If the fourth is due today, display the conflict instead of hiding it. An unconfirmed mail candidate cannot consume the remaining capacity.
+
+A log entry saying “Sent the comparison for approval” is evidence of submission only. Keep the approval outstanding, link its follow-up and avoid claiming approval in the weekly summary. Re-importing the log must not create a second follow-up.

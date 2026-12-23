@@ -37,3 +37,8 @@ Copy this checklist into the target workspace before recording results. For ever
 - [ ] Exercise all four graph modes and human approvals.
 - [ ] Repeat regression tests and compare baseline failures and skips.
 - [ ] Record private recovery instructions, unverified integrations and next steps.
+
+## Final evidence
+
+- [ ] Exercise the historical correction, workload, skill collision and stale-lease examples in the guide.
+- [ ] Run a fresh read-only review and resolve release blockers. Report mocked checks separately from live-host verification.

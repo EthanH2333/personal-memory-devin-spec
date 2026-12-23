@@ -22,3 +22,25 @@ The public folder is documentation only. If the application is absent, report th
 - 06 — Tasks, mail, work logs and career
 - 07 — Web UI and agent queue
 - 08 — Delivery and acceptance tests
+
+## Execution loop for a long Desktop session
+
+1. Identify the private application root by its service, tests and storage code. Print the branch and a short list of relevant modules. If you see only this guide, request the application checkout. Never build inside this distribution folder.
+2. Map each requirement to an existing symbol, a missing capability or an external dependency. Identify baseline test commands from the project. Run them in an isolated environment. Do not reinstall a working environment or fetch model weights silently.
+3. For each slice in section 08, reproduce one acceptance failure first. Implement the smallest end-to-end path through the service and its clients. Run the focused tests, then affected regression suites. Inspect the diff and move to the next slice when safe.
+4. Save the checkpoint below in private, untracked storage after each slice and before switching tasks. Avoid overwriting existing files. Keep working while the next change is authorized. An unavailable connector should leave an offline fixture test and a clearly marked live verification gap.
+5. On resume, compare the saved branch and revision with the actual working tree. Recheck changed assumptions. Preserve unrelated edits and do not repeat a failed approach without recording what changed.
+
+```text
+Application branch and base revision
+Slice and acceptance case
+Implemented changes and affected symbols
+Focused checks and actual results, including skips
+Failed approach, cause, evidence and retry condition
+Data or schema changes and recovery point
+Remaining work, exact next test and blockers
+```
+
+**Resume prompt**
+
+> Read the private implementation checkpoint and the relevant sections of the specification. Compare the diff with the checkpoint. Continue from the first unmet acceptance condition. Record evidence and update the checkpoint. Do not treat a previously proposed design as implemented.

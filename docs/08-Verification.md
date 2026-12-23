@@ -56,3 +56,13 @@ Run these tests on synthetic fixtures. Record expected versus actual behavior an
 Deliver working changes, a migration and rollback note, a short daily-use guide, updated agent instructions, synthetic fixtures and test evidence. Report what is fully automatic, what needs an agent call and what requires local configuration. Include a sample morning view and fresh-session response. Do not claim delivery, synchronization or cross-session recall from a mock alone.
 
 Add a tool compatibility table, browser screenshots with synthetic data, tested import counts, an example of denied or unavailable capabilities, skipped tests and reasons, and a short first-run checklist. Include a fresh Desktop prompt for each manual workflow. Report separately what was implemented, tested locally, verified with a real host and left unavailable. Do not publish private evidence.
+
+## Evidence required to close a slice
+
+Use one row per acceptance case. Record the exact command or manual steps, expected result, observed result and private evidence location. Use Pass, Fail, Blocked or Skipped. A mocked pass covers the mocked path only. Keep the live-host result separate.
+
+Run an independent final review in a fresh session with the following prompt.
+
+> Read the specification and the implementation diff. Check the release scenarios against executable tests. Look for cross-project leakage, lost history after reindexing, stale queue claims, duplicate tasks, source data in logs and invented accomplishments. Report findings by severity with file and symbol, reproduction steps and expected behavior. Do not change code during this review.
+
+Do not mark the upgrade ready if a migration loses records, agent permissions expand, an automatic mail scan occurs, private payloads appear in shared output or a legacy interface regresses. Document any remaining live-host checks clearly.

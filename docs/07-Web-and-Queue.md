@@ -31,3 +31,24 @@ Implement typed operations through the shared service and compatible MCP tools. 
 States are queued → claimed → running → needs review or succeeded. Also support failed, expired and canceled. Claim atomically with a lease, reject stale completions, deduplicate submissions and allow reviewed retry. After interruption check for effects before retrying. Never replay a side effect automatically. Keep the queue independent of the web process. If Desktop cannot see the same durable store, disable claiming and show Copy Prompt with validated local result import. Never assume an MCP connection lets a web page launch Desktop.
 
 Support resume, review mail, plan today, draft reply, inspect dependencies, maintain memories, synchronize skills, end work and weekly review. Provide brief prompts and show prerequisites. Verify every enabled button reaches a real handler.
+
+## Queue implementation example
+
+```json
+{
+  "request_id": "req_demo_01",
+  "kind": "weekly_review",
+  "input_refs": ["log_demo_01", "log_demo_02"],
+  "allowed_actions": ["read_reviewed_logs", "save_private_draft"],
+  "status": "queued",
+  "attempt": 0
+}
+```
+
+Intersect allowed actions with the validated request type, current actor and host policy. A client cannot grant itself capabilities. Claim with a conditional write and return a fresh lease ID only to the winner. Store timestamps in UTC and use an injectable clock. A request's result is unique by request ID and attempt. Reject a mismatched lease, canceled request or changed input revision. Replaying the identical submission returns its existing reference. A draft awaiting owner review cannot send messages or create commitments.
+
+Test with two independent store clients. Client A wins, B sees no claim. Expire A's lease, review partial effects, retry with B and reject A's late completion. Closing and reopening the browser preserves B's result. Without Desktop running, leave the request queued and show the exact handoff prompt.
+
+## Browser walkthrough
+
+Home → Inbox → preview source → accept one candidate → Today → complete → undo. Check persisted status after reload. From the same task open its project in a side panel, follow a backlink, switch to the timeline, then return with filters and scroll position intact. Empty views should explain how to add the first record. Disabled actions must name the missing prerequisite.

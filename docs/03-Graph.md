@@ -51,3 +51,15 @@ Auto-link directly evidenced, unambiguous ordinary relations. Queue uncertain ed
 ## Personal data catalog
 
 During authorized work capture verified metadata, grain, keys, refresh cadence, lineage, owner, field definitions, quality findings, decommission dates and source versions. Record metadata and permitted aggregate conclusions only. Surface possible mappings across projects with reasons. Verify meaning, period, types, null handling, uniqueness, cardinality, coverage and join amplification before recommending reuse. Report failed checks and unknowns. Never assume equivalence from similar names. Treat external links as references with last verification dates. Distinguish internal improvements from business-facing changes. Determine required reviews from confirmed local rules and ticket context.
+
+## Worked example for aliases and historical retrieval
+
+Use project Atlas with aliases “ATL”, “Atlas Import” and “Import Atlas”. Link its type to a confirmed pilot classification. The string “ATL” inside “BATTLE” must not match. If two active projects claim ATL, present both choices without changing the current project. If an explicit project ID conflicts with the phrase, ask which namespace to use.
+
+| Evidence | Effective period | Recorded | Expected behavior |
+| --- | --- | --- | --- |
+| Source A approved | Jan 1 to Apr 1 exclusive | Jan 1 | Valid on Mar 20 |
+| Source B available for testing | Mar 15 onward | Mar 16 | Availability alone cannot authorize production use |
+| Source B approved as replacement and A retired | Apr 1 onward | Apr 5 | Current retrieval after Apr 5 uses B |
+
+Use one synthetic year. The retirement date for A was learned on Apr 5. Preserve its earlier open-ended version. For Apr 2 with knowledge as of Apr 2, report A as the last known approved source. For Apr 2 with knowledge as of Apr 6, report B and cite the late correction. Reject a supersession cycle. A pending proposal must have no effect on the current answer.

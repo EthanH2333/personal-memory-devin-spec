@@ -23,6 +23,28 @@ The public folder is documentation only. If the application is absent, report th
 - 07 — Web UI and agent queue
 - 08 — Delivery and acceptance tests
 
+## Execution loop for a long Desktop session
+
+1. Identify the private application root by its service, tests and storage code. Print the branch and a short list of relevant modules. If you see only this guide, request the application checkout. Never build inside this distribution folder.
+2. Map each requirement to an existing symbol, a missing capability or an external dependency. Identify baseline test commands from the project. Run them in an isolated environment. Do not reinstall a working environment or fetch model weights silently.
+3. For each slice in section 08, reproduce one acceptance failure first. Implement the smallest end-to-end path through the service and its clients. Run the focused tests, then affected regression suites. Inspect the diff and move to the next slice when safe.
+4. Save the checkpoint below in private, untracked storage after each slice and before switching tasks. Avoid overwriting existing files. Keep working while the next change is authorized. An unavailable connector should leave an offline fixture test and a clearly marked live verification gap.
+5. On resume, compare the saved branch and revision with the actual working tree. Recheck changed assumptions. Preserve unrelated edits and do not repeat a failed approach without recording what changed.
+
+```text
+Application branch and base revision
+Slice and acceptance case
+Implemented changes and affected symbols
+Focused checks and actual results, including skips
+Failed approach, cause, evidence and retry condition
+Data or schema changes and recovery point
+Remaining work, exact next test and blockers
+```
+
+**Resume prompt**
+
+> Read the private implementation checkpoint and the relevant sections of the specification. Compare the diff with the checkpoint. Continue from the first unmet acceptance condition. Record evidence and update the checkpoint. Do not treat a previously proposed design as implemented.
+
 ---
 
 # 01 | Product and boundaries
@@ -76,6 +98,21 @@ Preserve the existing retrieval choices where present, including normalized 384-
 Use a durable local SQLite file or equivalent for private state. Private links reference tracked IDs in one direction. Never serialize private backlinks into tracked content. Check all logging layers for full tool payloads before adding personal actions. Redact sensitive operations at the boundary and test with canaries. If existing audit requirements conflict, keep that channel disabled and offer a local reviewed import instead. No mail or personal details in public artifacts.
 
 Keep existing authentication, local assets, single-use launch token, session cookie, write-origin checks and idle shutdown intact. Escape Markdown and email content, reject unsafe URLs and path escapes. Preserve transaction boundaries, report partial writes, detect stale revisions and retry index synchronization safely. Never auto-pull or push. Show local save time and last known sync evidence separately.
+
+## Migration and failure handling
+
+Reuse existing field names. The following operations are logical contracts, not mandatory new tables or tool names.
+
+| Operation | Before writing | On failure |
+| --- | --- | --- |
+| Upgrade legacy memory | Read unknown fields intact, default scope to owning project, dry-run invalid records | Quarantine only invalid projections and identify affected IDs. Leave source files untouched |
+| Update one record | Check actor, protected status, expected revision and request ID under the write lock | Return a conflict with the latest revision. Never overwrite a concurrent edit |
+| Refresh projections | Track source ID, revision and content digest. Rebuild into a temporary target | Retain the last usable index, flag stale data and read authoritative records for mandatory decisions |
+| Import private state | Back up private records consistently, preview row changes and assign a batch ID | Roll back the failed transaction. Preserve the original input and earlier batches |
+
+A file write and an audit append cannot share a SQLite transaction. Inject a failure between those steps. Detect unfinished writes on restart, reconcile by operation ID and revision, and avoid duplicate audit entries. If reconciliation is ambiguous, show a repair request and preserve both versions. A stale index alone must never trigger a second source write.
+
+Prove rollback in a temporary workspace. Create an old-format fixture with custom frontmatter, one protected record and one archived item. Upgrade twice, rebuild, restore into an empty test location and compare record IDs, texts, revisions, links, flags and task counts. Report any mismatch before touching a real profile.
 
 ---
 
@@ -133,6 +170,18 @@ Auto-link directly evidenced, unambiguous ordinary relations. Queue uncertain ed
 
 During authorized work capture verified metadata, grain, keys, refresh cadence, lineage, owner, field definitions, quality findings, decommission dates and source versions. Record metadata and permitted aggregate conclusions only. Surface possible mappings across projects with reasons. Verify meaning, period, types, null handling, uniqueness, cardinality, coverage and join amplification before recommending reuse. Report failed checks and unknowns. Never assume equivalence from similar names. Treat external links as references with last verification dates. Distinguish internal improvements from business-facing changes. Determine required reviews from confirmed local rules and ticket context.
 
+## Worked example for aliases and historical retrieval
+
+Use project Atlas with aliases “ATL”, “Atlas Import” and “Import Atlas”. Link its type to a confirmed pilot classification. The string “ATL” inside “BATTLE” must not match. If two active projects claim ATL, present both choices without changing the current project. If an explicit project ID conflicts with the phrase, ask which namespace to use.
+
+| Evidence | Effective period | Recorded | Expected behavior |
+| --- | --- | --- | --- |
+| Source A approved | Jan 1 to Apr 1 exclusive | Jan 1 | Valid on Mar 20 |
+| Source B available for testing | Mar 15 onward | Mar 16 | Availability alone cannot authorize production use |
+| Source B approved as replacement and A retired | Apr 1 onward | Apr 5 | Current retrieval after Apr 5 uses B |
+
+Use one synthetic year. The retirement date for A was learned on Apr 5. Preserve its earlier open-ended version. For Apr 2 with knowledge as of Apr 2, report A as the last known approved source. For Apr 2 with knowledge as of Apr 6, report B and cite the late correction. Reject a supersession cycle. A pending proposal must have no effect on the current answer.
+
 ---
 
 # 04 | Memory lifecycle and agent behavior
@@ -168,6 +217,38 @@ Allow ordinary, well-supported updates with reversible supersession. Never let a
 
 Provide a manual Run Memory Maintenance handoff for exact duplicates, near-duplicates, contradictions, missing links, expired references, global candidates, repeat workflows, skill opportunities and possibly resolved issues. Show counts, before/after evidence, reversible changes and the unresolved review queue. Keep evidence for negative outcomes. Distinguish an end-work request from a guaranteed close hook. Recover from interruption using the latest verified checkpoint.
 
+## Concrete resume and pre-attempt contract
+
+Implement the equivalent of the following structured result through the existing service. Preserve legacy response fields. The example shows a synthetic abbreviated response.
+
+```json
+{
+  "project_id": "project_atlas",
+  "profile": {"loaded": true, "missing_fields": ["director"]},
+  "brief": {"goal": "Preserve identifiers", "sources": ["mem_101"]},
+  "method": {"step": "Read keys as text", "sources": ["mem_102"]},
+  "progress": {"next": "Test round-trip export", "sources": ["mem_103"]},
+  "decisions_failures": [{
+    "id": "mem_104", "action": "cast_key_to_number",
+    "reason": "0012 became 12", "component": "import",
+    "alternative": "Keep the source key as text"
+  }],
+  "omitted": {"count": 0, "next_cursor": null}
+}
+```
+
+For “Could we normalize this key as an integer?” retrieve mem_104 even when the search stub returns an empty list. Use an explicit action alias in the fixture. Fetch full evidence by ID. With no matching alias or evidence, report uncertainty and offer candidates. Never promise universal paraphrase recognition.
+
+| Check result | Agent behavior |
+| --- | --- |
+| Explicit active prohibition | Stop that action, cite the binding rule and continue an allowed alternative |
+| Known failure, unchanged conditions | Cite the prior outcome and use the recorded alternative |
+| Prior failure with materially changed conditions | Describe the change and run an authorized isolated test before reuse |
+| Plausible match only | Inspect evidence, ask only if the ambiguity affects the decision |
+| No known match | Continue within authorization and record the observed result |
+
+Return a typed error for missing profile, ambiguous project, incomplete evidence or protected write. Include a recovery action. Distinguish no prior failures from unavailable history. Keep request text, personal fields and tool payloads out of diagnostics.
+
 ---
 
 # 05 | Skills and recurring workflows
@@ -189,6 +270,10 @@ Select and compose compatible skills automatically when clearly applicable. Expl
 ## Recurrence
 
 Provide editable templates for a weekly update, monthly campaign and monthly audit with explicit recurrence anchor, timezone and optional business-day calendar. On opening Today or manual refresh, materialize due cycles once per template and period. Show missed cycles for review. No unattended execution assumption. Preserve each run's checklist, dependencies, owner, validation evidence and outcome. Reset checks every cycle. Missing data or approvals block downstream steps. Allow rerun of a failed check after conditions change. Propose changes to future templates without rewriting completed cycles.
+
+## Routing fixture
+
+Create two synthetic skills named “Compare report” and “Compare and publish report”. For “check the latest draft against last week”, select the read-only comparison. Record the matching output, rejected alternative and reason. If the input is missing, ask for it. If only the publishing skill is installed, do not run it as a substitute. After three similar completed cycles, show a reuse proposal with the three run IDs and an editable checklist. Declining it changes no installed skill.
 
 ---
 
@@ -301,6 +386,14 @@ Synthesize reviewed logs for the selected week, exclude duplicates and show date
 
 Support monthly summaries, performance reviews, promotion evidence and sanitized achievement drafts. Link each claim to source records with date, contribution, outcome and verification level. Separate ownership, technical depth, measurable impact, risk reduction, automation, collaboration, leadership and feedback. Use owner-provided criteria for gap analysis. Never invent savings, ratings, promotion likelihood or approval. Allow editing and copying without automatic submission.
 
+## Worked daily scenario
+
+A manual review sees a read email requesting a comparison, a group announcement about a dependency and a thread with two requests where only the first has a later reply. Expect two distinct reply candidates and one FYI. Repeating the review must create zero new candidates. A new reply covering just one remaining request updates that request only. Simulate a partial folder error and verify that the failed cursor stays unchanged.
+
+For a 240-minute focus budget, use four confirmed independent items in priority order with estimates of 90, 60, 60 and 75 minutes. The first three fit. Show 210 minutes planned, 30 minutes remaining and a proposed next slot for the fourth. If the fourth is due today, display the conflict instead of hiding it. An unconfirmed mail candidate cannot consume the remaining capacity.
+
+A log entry saying “Sent the comparison for approval” is evidence of submission only. Keep the approval outstanding, link its follow-up and avoid claiming approval in the weekly summary. Re-importing the log must not create a second follow-up.
+
 ---
 
 # 07 | Web experience and Desktop handoff
@@ -336,6 +429,27 @@ Implement typed operations through the shared service and compatible MCP tools. 
 States are queued → claimed → running → needs review or succeeded. Also support failed, expired and canceled. Claim atomically with a lease, reject stale completions, deduplicate submissions and allow reviewed retry. After interruption check for effects before retrying. Never replay a side effect automatically. Keep the queue independent of the web process. If Desktop cannot see the same durable store, disable claiming and show Copy Prompt with validated local result import. Never assume an MCP connection lets a web page launch Desktop.
 
 Support resume, review mail, plan today, draft reply, inspect dependencies, maintain memories, synchronize skills, end work and weekly review. Provide brief prompts and show prerequisites. Verify every enabled button reaches a real handler.
+
+## Queue implementation example
+
+```json
+{
+  "request_id": "req_demo_01",
+  "kind": "weekly_review",
+  "input_refs": ["log_demo_01", "log_demo_02"],
+  "allowed_actions": ["read_reviewed_logs", "save_private_draft"],
+  "status": "queued",
+  "attempt": 0
+}
+```
+
+Intersect allowed actions with the validated request type, current actor and host policy. A client cannot grant itself capabilities. Claim with a conditional write and return a fresh lease ID only to the winner. Store timestamps in UTC and use an injectable clock. A request's result is unique by request ID and attempt. Reject a mismatched lease, canceled request or changed input revision. Replaying the identical submission returns its existing reference. A draft awaiting owner review cannot send messages or create commitments.
+
+Test with two independent store clients. Client A wins, B sees no claim. Expire A's lease, review partial effects, retry with B and reject A's late completion. Closing and reopening the browser preserves B's result. Without Desktop running, leave the request queued and show the exact handoff prompt.
+
+## Browser walkthrough
+
+Home → Inbox → preview source → accept one candidate → Today → complete → undo. Check persisted status after reload. From the same task open its project in a side panel, follow a backlink, switch to the timeline, then return with filters and scroll position intact. Empty views should explain how to add the first record. Disabled actions must name the missing prerequisite.
 
 ---
 
@@ -397,3 +511,13 @@ Run these tests on synthetic fixtures. Record expected versus actual behavior an
 Deliver working changes, a migration and rollback note, a short daily-use guide, updated agent instructions, synthetic fixtures and test evidence. Report what is fully automatic, what needs an agent call and what requires local configuration. Include a sample morning view and fresh-session response. Do not claim delivery, synchronization or cross-session recall from a mock alone.
 
 Add a tool compatibility table, browser screenshots with synthetic data, tested import counts, an example of denied or unavailable capabilities, skipped tests and reasons, and a short first-run checklist. Include a fresh Desktop prompt for each manual workflow. Report separately what was implemented, tested locally, verified with a real host and left unavailable. Do not publish private evidence.
+
+## Evidence required to close a slice
+
+Use one row per acceptance case. Record the exact command or manual steps, expected result, observed result and private evidence location. Use Pass, Fail, Blocked or Skipped. A mocked pass covers the mocked path only. Keep the live-host result separate.
+
+Run an independent final review in a fresh session with the following prompt.
+
+> Read the specification and the implementation diff. Check the release scenarios against executable tests. Look for cross-project leakage, lost history after reindexing, stale queue claims, duplicate tasks, source data in logs and invented accomplishments. Report findings by severity with file and symbol, reproduction steps and expected behavior. Do not change code during this review.
+
+Do not mark the upgrade ready if a migration loses records, agent permissions expand, an automatic mail scan occurs, private payloads appear in shared output or a legacy interface regresses. Document any remaining live-host checks clearly.
